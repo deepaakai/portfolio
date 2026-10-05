@@ -99,6 +99,47 @@
             width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
         }
 
+        /* PROJECT CARD GLOW */
+        .project-glow {
+            position: relative;
+            border-radius: 2.5rem;
+            background: linear-gradient(135deg, rgba(0, 247, 255, 0.06), rgba(139, 92, 246, 0.06));
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .project-glow::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 2.5rem;
+            padding: 1px;
+            background: linear-gradient(45deg, var(--cyan), var(--purple), var(--emerald));
+            background-size: 300% 300%;
+            animation: neonShift 6s infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .project-glow:hover {
+            box-shadow: 0 0 60px rgba(0, 247, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+        }
+
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #050508; }
         ::-webkit-scrollbar-thumb { background: #1f1f2e; border-radius: 10px; }
@@ -205,13 +246,93 @@
                         <span class="orbitron text-xs font-bold tracking-wider">X.COM</span>
                     </a>
 
-                    <!-- Gmail (delhipdeepak@gmail.com) -->
+                    <!-- Gmail -->
                     <a href="mailto:delhipdeepak@gmail.com" class="glass-btn p-3.5 sm:p-4 rounded-2xl flex items-center justify-center gap-3 text-red-400 hover:text-red-300 hover:border-red-500/50 hover:shadow-[0_0_25px_rgba(239,68,68,0.3)] col-span-2">
                         <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         <span class="orbitron text-xs font-bold tracking-wider">GMAIL</span>
                     </a>
                 </div>
             </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- NEW SECTION: LIVE PRODUCT DEPLOYMENT — DOCEASY.ORG     -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <div class="mt-20 lg:mt-28">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></span>
+                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Live Deployments</h3>
+                <span class="pill-badge ml-auto text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">● ONLINE</span>
+            </div>
+
+            <a href="https://doceasy.org/" target="_blank" rel="noopener" class="project-glow block p-8 sm:p-10 lg:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Project Info -->
+                    <div class="lg:col-span-8">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="pill-badge text-cyan-400 border border-cyan-500/40 bg-cyan-500/10">
+                                ⚡ 90+ TOOLS
+                            </span>
+                            <span class="pill-badge text-purple-400 border border-purple-500/40 bg-purple-500/10">
+                                🔒 100% PRIVATE
+                            </span>
+                            <span class="pill-badge text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">
+                                🚀 NO SIGNUP
+                            </span>
+                        </div>
+
+                        <h4 class="orbitron text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-3 leading-tight">
+                            <span class="text-cyan-400">DocEasy</span>.org
+                        </h4>
+
+                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-5 max-w-2xl">
+                            A free, browser-based suite of <span class="text-cyan-400 font-semibold">90+ production tools</span> for PDFs, images, resumes, finance, media, and printing. Engineered with <span class="text-emerald-400 font-semibold">zero-server architecture</span> — every file is processed locally using WebAssembly, Canvas API, and PDF-lib.
+                        </p>
+
+                        <!-- Feature Pills -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">PDF MERGE</span>
+                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">ATS RESUME BUILDER</span>
+                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">EMI + GST</span>
+                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">AI BG REMOVER</span>
+                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">ID CARD TOOLS</span>
+                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">SCREEN RECORDER</span>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <div class="inline-flex items-center gap-3 glass-btn px-5 py-3 rounded-xl text-cyan-400 text-xs orbitron font-bold tracking-widest">
+                            EXPLORE DOCEASY.ORG
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Stats Panel -->
+                    <div class="lg:col-span-4">
+                        <div class="glass rounded-2xl p-6 space-y-4">
+                            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Tools Live</span>
+                                <span class="orbitron text-2xl font-black text-cyan-400">90+</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Server Uploads</span>
+                                <span class="orbitron text-2xl font-black text-emerald-400">0</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Signup Required</span>
+                                <span class="orbitron text-2xl font-black text-purple-400">No</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Cost</span>
+                                <span class="orbitron text-2xl font-black text-yellow-400">FREE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
         </div>
 
         <!-- SERVICES SECTION -->
@@ -275,7 +396,7 @@
             
             <p class="text-zinc-400 text-[11px] mono mb-5">Scan QR directly via Paytm / PhonePe / GPay</p>
 
-            <!-- Compact UPI ID Box with Smaller Copy Button -->
+            <!-- Compact UPI ID Box -->
             <div class="flex items-center justify-center gap-2 mb-5">
                 <span id="upi-val" class="text-zinc-200 text-xs sm:text-sm mono font-bold tracking-wider bg-zinc-900/90 py-2 px-3.5 rounded-xl border border-white/10">
                     deepaakai@dbs
@@ -285,10 +406,9 @@
                 </button>
             </div>
 
-            <!-- SMART UPI APP LAUNCHER WITH OFFICIAL UPI LOGO -->
+            <!-- SMART UPI APP LAUNCHER -->
             <div class="mb-5">
                 <button onclick="smartPayLaunch()" class="w-full glass-btn py-3.5 px-5 rounded-2xl flex items-center justify-center gap-3 text-emerald-400 hover:text-emerald-300 border-emerald-500/30 hover:border-emerald-400 transition-all cursor-pointer">
-                    <!-- UPI Official Vector Arrows Logo -->
                     <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none">
                         <path d="M14.5 3L8 15h5l-2.5 6 9.5-12h-5.5l2.5-6z" fill="#00baf2"/>
                         <path d="M5.5 13L9.5 5.5H5L2 13h3.5z" fill="#00f7ff"/>
@@ -298,7 +418,7 @@
                 <p id="copy-status-msg" class="text-[11px] mono text-emerald-400 mt-2 hidden">✓ UPI ID copied! If bank shows link limit, paste ID directly in app.</p>
             </div>
 
-            <!-- PROMINENT BIG PAYPAL BUTTON -->
+            <!-- PAYPAL BUTTON -->
             <div class="mb-4">
                 <a href="https://paypal.me/DPaswan198" target="_blank" class="w-full glass-btn py-4 px-6 rounded-2xl flex items-center justify-center gap-4 text-blue-400 hover:text-blue-300 border-blue-500/40 hover:border-blue-400 hover:shadow-[0_0_30px_rgba(59,130,246,0.35)] transition-all">
                     <svg class="w-7 h-7 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.004.47 5.374.152 5.81.152h6.848c3.481 0 5.897 1.55 5.897 4.606 0 2.29-1.397 4.298-3.568 5.12 2.68.796 3.666 3.093 3.197 5.753-.548 3.111-2.996 4.956-6.626 4.956H8.223a.64.64 0 0 1-.633-.538l-.514-2.712zm1.264-6.685h2.844c2.19 0 3.79-.982 4.144-2.992.357-2.028-.908-3.003-3.1-3.003H8.973l-.633 6z"/></svg>
@@ -309,7 +429,7 @@
                 </a>
             </div>
 
-            <!-- Verify Payment Form Button -->
+            <!-- Verify Payment Form -->
             <div class="pt-2">
                 <a href="https://forms.gle/naPVHHoPwB7pseASA" target="_blank" class="w-full glass py-3.5 px-6 rounded-2xl text-xs font-bold orbitron text-cyan-400 border-cyan-500/40 hover:border-cyan-400 active:scale-95 transition-all inline-flex items-center justify-center gap-2">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
@@ -318,7 +438,7 @@
             </div>
         </div>
 
-        <!-- REDESIGNED SLEEK SERVICE SLA & PROTOCOLS -->
+        <!-- PROTOCOL & SETTLEMENT -->
         <div class="mt-20 lg:mt-28 max-w-4xl mx-auto">
             <div class="flex items-center gap-3 mb-8">
                 <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
@@ -327,7 +447,6 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
                 
-                <!-- Protocol 01 -->
                 <div class="glass p-5 rounded-2xl border-l-2 border-emerald-400/80 hover:border-emerald-400 transition-all">
                     <div class="flex items-center justify-between mb-2">
                         <span class="mono text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Protocol // 01</span>
@@ -338,7 +457,6 @@
                     <p class="text-zinc-500 text-[11px] leading-relaxed">काम पूरा होने और उसकी पूर्ण संतुष्टि के बाद ही भुगतान करें।</p>
                 </div>
 
-                <!-- Protocol 02 -->
                 <div class="glass p-5 rounded-2xl border-l-2 border-cyan-400/80 hover:border-cyan-400 transition-all">
                     <div class="flex items-center justify-between mb-2">
                         <span class="mono text-[11px] font-bold text-cyan-400 uppercase tracking-wider">Protocol // 02</span>
@@ -349,7 +467,6 @@
                     <p class="text-zinc-500 text-[11px] leading-relaxed">भारतीय रुपये (UPI) और डॉलर (PayPal) दोनों में भुगतान मान्य है।</p>
                 </div>
 
-                <!-- Protocol 03 -->
                 <div class="glass p-5 rounded-2xl border-l-2 border-purple-400/80 hover:border-purple-400 transition-all">
                     <div class="flex items-center justify-between mb-2">
                         <span class="mono text-[11px] font-bold text-purple-400 uppercase tracking-wider">Protocol // 03</span>
@@ -360,7 +477,6 @@
                     <p class="text-zinc-500 text-[11px] leading-relaxed">सीधे बैंक खाते में ट्रांसफर हेतु विवरण के लिए WhatsApp पर संपर्क करें।</p>
                 </div>
 
-                <!-- Protocol 04 -->
                 <div class="glass p-5 rounded-2xl border-l-2 border-yellow-400/80 hover:border-yellow-400 transition-all">
                     <div class="flex items-center justify-between mb-2">
                         <span class="mono text-[11px] font-bold text-yellow-400 uppercase tracking-wider">Protocol // 04</span>
@@ -447,7 +563,7 @@ function animate() {
 }
 animate();
 
-/** HIGH-TECH LOADER PIPELINE (TRIGGERED BY TAP) **/
+/** HIGH-TECH LOADER PIPELINE **/
 let isStarted = false;
 
 function startLoadingPipeline() {
@@ -518,6 +634,7 @@ function finalizeActiveState() {
         "FRP & Device Software Expert",
         "Remote PC Support Engineer",
         "Hardware & Network Architect",
+        "Founder @ DocEasy.org",
         "High-Scale Operations & Compliance"
     ];
     
@@ -535,7 +652,6 @@ function finalizeActiveState() {
         }, 2800);
     }
 
-    // 3D Tilt Effect on Profile Card
     window.addEventListener('mousemove', (e) => {
         const x = (e.clientX / window.innerWidth - 0.5) * 12;
         const y = (e.clientY / window.innerHeight - 0.5) * 12;
