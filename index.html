@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deepaak Kumar | Polymath Ops V4</title>
+    <title>Deepaak Kumar | Polymath Ops V4.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -14,6 +14,7 @@
             --cyan: #00f7ff; 
             --purple: #8b5cf6; 
             --emerald: #10ff9f; 
+            --amber: #f59e0b;
         }
 
         body { 
@@ -127,6 +128,20 @@
             transform: translateY(-3px);
         }
 
+        /* BOOK CARD HOVER */
+        .book-card {
+            background: rgba(12, 12, 18, 0.8);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.75rem;
+            transition: all 0.35s ease;
+        }
+        .book-card:hover {
+            border-color: rgba(245, 158, 11, 0.45);
+            box-shadow: 0 0 40px rgba(245, 158, 11, 0.12);
+            transform: translateY(-4px);
+        }
+
         .pill-badge {
             display: inline-flex;
             align-items: center;
@@ -177,7 +192,7 @@
 
             <div class="flex justify-between items-center text-[11px] mono text-zinc-400">
                 <span id="loader-status" class="tracking-widest uppercase">INITIALIZING KERNEL...</span>
-                <span class="tracking-widest text-zinc-500">V4.0.0</span>
+                <span class="tracking-widest text-zinc-500">V4.1.0</span>
             </div>
         </div>
 
@@ -216,7 +231,7 @@
 
                 <!-- Bio Summary -->
                 <p class="text-zinc-300 text-sm sm:text-base max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0">
-                    Building resilient hardware infrastructure, streamlining high-volume digital workflows, and engineering remote operational efficiency.
+                    Building resilient hardware &amp; zero-server web tools, engineering high-volume digital workflows, and authoring books on science, nature, and human consciousness.
                 </p>
 
                 <!-- Social Channels Grid -->
@@ -256,7 +271,7 @@
         </div>
 
         <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- NEW SECTION: LIVE PRODUCT DEPLOYMENT — DOCEASY.ORG     -->
+        <!-- LIVE PRODUCT DEPLOYMENT — DOCEASY.ORG                  -->
         <!-- ═══════════════════════════════════════════════════════ -->
         <div class="mt-20 lg:mt-28">
             <div class="flex items-center gap-3 mb-8">
@@ -335,6 +350,94 @@
             </a>
         </div>
 
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- PUBLISHED BOOKS & PUBLICATIONS (AMAZON KDP)            -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <div class="mt-20 lg:mt-28">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
+                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Published Works // KDP</h3>
+                <span class="pill-badge ml-auto text-amber-400 border border-amber-500/40 bg-amber-500/10">KINDLE &amp; PRINT</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Book 1: Nature's Balance and Shiva (English) -->
+                <div class="book-card p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="pill-badge text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">● LIVE ON AMAZON</span>
+                            <span class="mono text-[10px] text-zinc-400">ENGLISH</span>
+                        </div>
+                        <h4 class="orbitron text-lg font-bold text-white mb-2 leading-snug">
+                            Nature's Balance and Shiva
+                        </h4>
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
+                            An exploration of natural physical laws, ecological equilibrium, and the timeless philosophy of Shiva through direct observation rather than dogma.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-amber-300 border border-amber-500/20">KINDLE EBOOK</span>
+                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-cyan-300 border border-cyan-500/20">PAPERBACK</span>
+                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-emerald-300 border border-emerald-500/20">KDP SELECT</span>
+                        </div>
+                    </div>
+                    <a href="https://www.amazon.com/dp/B0HVBYR57C" target="_blank" rel="noopener" class="w-full glass-btn py-3 px-4 rounded-xl text-center text-amber-400 hover:text-amber-300 border-amber-500/30 hover:border-amber-400 text-xs orbitron font-bold tracking-wider inline-flex items-center justify-center gap-2">
+                        READ ON AMAZON
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Book 2: प्रकृति का संतुलन और शिव (Hindi) -->
+                <div class="book-card p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="pill-badge text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">● LIVE ON KINDLE</span>
+                            <span class="mono text-[10px] text-zinc-400">हिन्दी संस्करण</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-2 leading-snug">
+                            प्रकृति का संतुलन और शिव
+                        </h4>
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
+                            बिना किसी ग्रंथ की रटी-रटाई बातों के, प्रकृति की खुली किताब और शिव के वास्तविक तात्विक संतुलन को समझने की एक सरल और तर्कसंगत यात्रा।
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-amber-300 border border-amber-500/20">KINDLE EBOOK</span>
+                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-emerald-300 border border-emerald-500/20">KDP SELECT</span>
+                        </div>
+                    </div>
+                    <a href="https://www.amazon.in/dp/B0HVBQ7RGN" target="_blank" rel="noopener" class="w-full glass-btn py-3 px-4 rounded-xl text-center text-amber-400 hover:text-amber-300 border-amber-500/30 hover:border-amber-400 text-xs orbitron font-bold tracking-wider inline-flex items-center justify-center gap-2">
+                        VIEW ON AMAZON.IN
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <!-- Book 3: Human and AI / मनुष्य और कृत्रिम बुद्धि -->
+                <div class="book-card p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="pill-badge text-cyan-400 border border-cyan-500/40 bg-cyan-500/10">● IN REVIEW / NEXT</span>
+                            <span class="mono text-[10px] text-zinc-400">EN + HI</span>
+                        </div>
+                        <h4 class="orbitron text-lg font-bold text-white mb-2 leading-snug">
+                            Human and AI
+                        </h4>
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
+                            <em>Are We Surrendering Our Sovereignty to Machines?</em> A 17-chapter inquiry into Agentic AI, digital sovereignty, deepfakes, ecology, and human restraint (मनुष्य और कृत्रिम बुद्धि).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-purple-300 border border-purple-500/20">BILINGUAL EDITION</span>
+                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-cyan-300 border border-cyan-500/20">6×9 KDP</span>
+                        </div>
+                    </div>
+                    <a href="https://www.amazon.com/author/deepaakkumar" target="_blank" rel="noopener" class="w-full glass-btn py-3 px-4 rounded-xl text-center text-cyan-400 hover:text-cyan-300 border-cyan-500/30 hover:border-cyan-400 text-xs orbitron font-bold tracking-wider inline-flex items-center justify-center gap-2">
+                        AUTHOR CENTRAL PAGE
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
         <!-- SERVICES SECTION -->
         <div class="mt-20 lg:mt-28">
             <div class="flex items-center gap-3 mb-8">
@@ -348,11 +451,11 @@
                     <div class="text-cyan-400 mb-4">
                         <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                     </div>
-                    <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Hardware & Systems</h4>
+                    <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Hardware &amp; Systems</h4>
                     <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                        PC Repair, Windows / OS Installs, Enterprise Diagnostics, Remote PC Support, FRP & Device Software Troubleshooting.
+                        PC Repair, Windows / OS Installs, Enterprise Diagnostics, Remote PC Support, FRP &amp; Device Software Troubleshooting.
                     </p>
-                    <span class="text-[11px] mono text-cyan-400 font-bold uppercase tracking-wider">● Remote & On-Prem Support</span>
+                    <span class="text-[11px] mono text-cyan-400 font-bold uppercase tracking-wider">● Remote &amp; On-Prem Support</span>
                 </div>
 
                 <!-- Digital Operations & Verification -->
@@ -362,7 +465,7 @@
                     </div>
                     <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Digital Operations</h4>
                     <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                        Canva & Visual Assets, High-Scale Portals, Online Forms & Applications, Documentation & Swift Verification Workflows.
+                        KDP Publishing &amp; Formatting, Canva Visual Assets, High-Scale Portals, Online Forms &amp; Swift Verification Workflows.
                     </p>
                     <span class="text-[11px] mono text-purple-400 font-bold uppercase tracking-wider">● 100% Compliance Adherence</span>
                 </div>
@@ -372,9 +475,9 @@
                     <div class="text-emerald-400 mb-4">
                         <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7zm0 5h16M9 4v16"></path></svg>
                     </div>
-                    <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Data & E-Commerce</h4>
+                    <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Data &amp; E-Commerce</h4>
                     <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                        Catalog Management, Bulk Data Cleansing, Marketplace Listing Optimization, Inventory Audits & Information Processing.
+                        Catalog Management, Bulk Data Cleansing, Marketplace Listing Optimization, Inventory Audits &amp; Information Processing.
                     </p>
                     <span class="text-[11px] mono text-emerald-400 font-bold uppercase tracking-wider">● 99.9% Precision Target</span>
                 </div>
@@ -387,7 +490,7 @@
             <div class="absolute -bottom-24 -right-24 w-52 h-52 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <h3 class="orbitron text-cyan-400 text-xl sm:text-2xl font-bold mb-2 uppercase tracking-widest">Support Operations</h3>
-            <p class="text-zinc-400 text-xs sm:text-sm mb-8">Instant Settlement & Clearance Terminal</p>
+            <p class="text-zinc-400 text-xs sm:text-sm mb-8">Instant Settlement &amp; Clearance Terminal</p>
 
             <!-- UPI QR Box -->
             <div class="bg-white p-3.5 rounded-2xl inline-block mb-3 shadow-2xl">
@@ -442,7 +545,7 @@
         <div class="mt-20 lg:mt-28 max-w-4xl mx-auto">
             <div class="flex items-center gap-3 mb-8">
                 <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Operational Protocol & Settlement</h3>
+                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Operational Protocol &amp; Settlement</h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
@@ -463,7 +566,7 @@
                         <span class="text-[10px] mono text-zinc-500 uppercase">Currencies</span>
                     </div>
                     <h5 class="orbitron text-xs font-bold text-white mb-1 uppercase tracking-wide">Multi-Currency Routing</h5>
-                    <p class="text-zinc-300 text-xs leading-relaxed mb-1">Domestic settlements via UPI (INR) & global settlements via PayPal (USD).</p>
+                    <p class="text-zinc-300 text-xs leading-relaxed mb-1">Domestic settlements via UPI (INR) &amp; global settlements via PayPal (USD).</p>
                     <p class="text-zinc-500 text-[11px] leading-relaxed">भारतीय रुपये (UPI) और डॉलर (PayPal) दोनों में भुगतान मान्य है।</p>
                 </div>
 
@@ -492,7 +595,7 @@
 
         <!-- FOOTER -->
         <footer class="text-center py-16 text-zinc-600 orbitron text-[10px] tracking-[0.4em] uppercase">
-            © DEEPAAK KUMAR // POLYMATH OPS V4.0.0
+            © DEEPAAK KUMAR // POLYMATH OPS V4.1.0
         </footer>
     </div>
 </main>
@@ -629,13 +732,13 @@ function finalizeActiveState() {
     document.body.style.height = "auto";
 
     const roles = [
+        "Founder @ DocEasy.org",
+        "Published Author @ Amazon KDP",
         "Remote Technical Specialist",
         "Data & Catalog Operations",
         "FRP & Device Software Expert",
         "Remote PC Support Engineer",
-        "Hardware & Network Architect",
-        "Founder @ DocEasy.org",
-        "High-Scale Operations & Compliance"
+        "Hardware & Network Architect"
     ];
     
     let rIdx = 0;
