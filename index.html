@@ -1,798 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deepaak Kumar | Polymath Ops V4.1</title>
+    <title>Deepaak Kumar — NAHUSHA Labs</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-        :root { 
-            --cyan: #00f7ff; 
-            --purple: #8b5cf6; 
-            --emerald: #10ff9f; 
-            --amber: #f59e0b;
+        :root {
+            --bg: #0B0F1E;
+            --surface: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --accent: #00D1FF;
         }
 
-        body { 
-            margin: 0; 
-            background: #020204; 
-            color: #fff; 
-            font-family: 'Inter', sans-serif; 
-            overflow: hidden; 
-            height: 100vh; 
+        body {
+            background-color: var(--bg);
+            color: #F1F5F9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
-        #bg-canvas { position: fixed; inset: 0; z-index: -2; }
-
-        .orbitron { font-family: 'Orbitron', sans-serif; }
         .mono { font-family: 'JetBrains Mono', monospace; }
-        
-        .glass { 
-            background: rgba(10, 10, 15, 0.7); 
-            backdrop-filter: blur(20px); 
-            border: 1px solid rgba(255, 255, 255, 0.08); 
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
         }
-        .glass-btn {
-            background: rgba(18, 18, 24, 0.75);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 247, 255, 0.18);
-            transition: all 0.25s ease-out;
-        }
-        .glass-btn:hover {
-            border-color: var(--cyan);
-            box-shadow: 0 0 25px rgba(0, 247, 255, 0.3);
+
+        .card:hover {
+            border-color: rgba(0, 209, 255, 0.35);
+            background: rgba(255, 255, 255, 0.045);
             transform: translateY(-2px);
         }
 
-        /* Cyber Loading Screen */
-        #loader-overlay {
-            position: fixed; inset: 0; z-index: 100; background: #020204;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            cursor: pointer;
+        .btn-minimal {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
         }
 
-        .loader-container {
-            width: 88%;
-            max-width: 440px;
-            padding: 34px 26px;
-            border-radius: 24px;
-            background: rgba(12, 12, 18, 0.92);
-            border: 1px solid rgba(0, 247, 255, 0.25);
-            box-shadow: 0 0 60px rgba(0, 247, 255, 0.1);
-            text-align: center;
+        .btn-minimal:hover {
+            border-color: var(--accent);
+            color: #fff;
+            background: rgba(0, 209, 255, 0.08);
         }
-
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 999px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, var(--cyan), var(--emerald));
-            box-shadow: 0 0 16px var(--cyan);
-            transition: width 0.15s ease-out;
-        }
-
-        .hero-card {
-            position: relative; border-radius: 32px; overflow: hidden;
-            background: #050505; height: 390px; width: 100%; z-index: 10;
-        }
-        @media (min-width: 1024px) { .hero-card { height: 520px; } }
-
-        .neon-border {
-            position: absolute; inset: 0; border-radius: 32px; padding: 2px;
-            background: linear-gradient(45deg, var(--cyan), var(--purple), var(--emerald));
-            background-size: 200% 200%; animation: neonShift 5s infinite;
-        }
-        @keyframes neonShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-
-        #profile-img {
-            width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
-        }
-
-        /* PROJECT CARD GLOW */
-        .project-glow {
-            position: relative;
-            border-radius: 2.5rem;
-            background: linear-gradient(135deg, rgba(0, 247, 255, 0.06), rgba(139, 92, 246, 0.06));
-            border: 1px solid rgba(0, 247, 255, 0.2);
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-        .project-glow::before {
-            content: "";
-            position: absolute;
-            inset: -2px;
-            border-radius: 2.5rem;
-            padding: 1px;
-            background: linear-gradient(45deg, var(--cyan), var(--purple), var(--emerald));
-            background-size: 300% 300%;
-            animation: neonShift 6s infinite;
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
-        .project-glow:hover {
-            box-shadow: 0 0 60px rgba(0, 247, 255, 0.15);
-            transform: translateY(-3px);
-        }
-
-        /* BOOK CARD HOVER */
-        .book-card {
-            background: rgba(12, 12, 18, 0.8);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 1.75rem;
-            transition: all 0.35s ease;
-        }
-        .book-card:hover {
-            border-color: rgba(245, 158, 11, 0.45);
-            box-shadow: 0 0 40px rgba(245, 158, 11, 0.12);
-            transform: translateY(-4px);
-        }
-
-        .pill-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.35rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #050508; }
-        ::-webkit-scrollbar-thumb { background: #1f1f2e; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
     </style>
 </head>
-<body>
+<body class="selection:bg-[#00D1FF]/20 selection:text-[#00D1FF]">
 
-<canvas id="bg-canvas"></canvas>
-
-<!-- TAP TO INITIALIZE & CYBER LOADER -->
-<div id="loader-overlay" onclick="startLoadingPipeline()">
-    <div class="loader-container">
-        
-        <!-- INITIAL TAP TRIGGER STATE -->
-        <div id="tap-prompt" class="py-6">
-            <div class="w-16 h-16 mx-auto mb-5 rounded-full border-2 border-cyan-400/50 flex items-center justify-center animate-pulse shadow-[0_0_25px_rgba(0,247,255,0.3)]">
-                <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            </div>
-            <h3 class="orbitron text-white text-lg font-black tracking-wider mb-2">DK.SYS TERMINAL</h3>
-            <p class="mono text-cyan-400 text-xs tracking-widest uppercase mb-4">[ TAP SCREEN TO INITIALIZE ]</p>
-            <span class="text-[10px] mono text-zinc-500 tracking-[0.3em]">ENABLES SECURE AUDIO & ENVIRONMENT</span>
+    <!-- TOP NAVIGATION -->
+    <header class="sticky top-0 z-50 border-b border-white/5 bg-[#0B0F1E]/80 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
+                <span class="w-2 h-2 rounded-full bg-[#00D1FF]"></span>
+                <span>NAHUSHA <span class="text-slate-400 font-normal">Labs</span></span>
+            </a>
+            <nav class="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-400">
+                <a href="#labs" class="hover:text-white transition-colors">Products</a>
+                <a href="#books" class="hover:text-white transition-colors">Books</a>
+                <a href="#capabilities" class="hover:text-white transition-colors">Services</a>
+                <a href="#settlement" class="hover:text-white transition-colors">Support</a>
+            </nav>
         </div>
+    </header>
 
-        <!-- ACTIVE LOADING PROGRESS BAR -->
-        <div id="load-box" class="hidden">
-            <div class="flex justify-between items-center mb-4">
-                <span class="orbitron text-cyan-400 font-bold tracking-widest text-sm">DK.SYS // BOOT</span>
-                <span id="load-pct" class="mono text-emerald-400 font-bold text-base">0%</span>
-            </div>
-            
-            <div class="progress-track mb-4">
-                <div id="progress-bar" class="progress-fill"></div>
-            </div>
+    <main class="max-w-5xl mx-auto px-6 py-16 md:py-24 space-y-24 md:space-y-32">
 
-            <div class="flex justify-between items-center text-[11px] mono text-zinc-400">
-                <span id="loader-status" class="tracking-widest uppercase">INITIALIZING KERNEL...</span>
-                <span class="tracking-widest text-zinc-500">V4.1.0</span>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<!-- MAIN PORTFOLIO -->
-<main id="main-content" class="opacity-0 invisible relative">
-    <div class="max-w-6xl mx-auto px-5 py-10 lg:py-20">
-        
         <!-- HERO SECTION -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-
-            <!-- Hero Card Container -->
-            <div id="hero-card-container" class="relative max-w-[420px] lg:max-w-none mx-auto w-full lg:col-span-5">
-                <div class="neon-border"></div>
-                <div class="hero-card shadow-2xl">
-                    <img src="profile.png" id="profile-img" alt="Deepaak Kumar">
-                </div>
-            </div>
-
-            <!-- Profile & Header Details -->
-            <div class="text-center lg:text-left lg:col-span-7">
-                <div class="glass inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-emerald-400 text-xs font-bold tracking-widest orbitron mb-6 border-emerald-500/20">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span> OPERATIONS ARCHITECT ACTIVE
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+            <div class="md:col-span-8 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] mono text-[#00D1FF]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#00D1FF]"></span>
+                    NAHUSHA GROUP • ACTIVE
                 </div>
 
-                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black orbitron mb-3 leading-none tracking-tight">
-                    DEEPAAK <br><span class="text-cyan-400">KUMAR</span>
-                </h1>
-
-                <!-- Dynamic Rotating Roles -->
-                <div class="h-12 mb-6 flex items-center justify-center lg:justify-start">
-                    <h2 id="dynamic-role" class="text-lg sm:text-xl lg:text-2xl text-zinc-300 orbitron uppercase tracking-wide font-semibold"></h2>
+                <div>
+                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
+                        Deepaak Kumar
+                    </h1>
+                    <p id="dynamic-role" class="text-lg text-slate-400 font-medium h-7">
+                        Builder @ NAHUSHA Labs
+                    </p>
                 </div>
 
-                <!-- Bio Summary -->
-                <p class="text-zinc-300 text-sm sm:text-base max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0">
-                    Building resilient hardware &amp; zero-server web tools, engineering high-volume digital workflows, and authoring books on science, nature, and human consciousness.
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                    Designing zero-server web utilities under <span class="text-white font-medium">NAHUSHA Labs</span>, engineering reliable digital workflows, and authoring books on science, nature, and human consciousness.
                 </p>
 
-                <!-- Social Channels Grid -->
-                <div class="grid grid-cols-2 gap-3.5 max-w-lg mx-auto lg:mx-0 mb-6">
-                    
-                    <!-- WhatsApp -->
-                    <a href="https://wa.me/message/6VJKPERNMSEIF1?src=qr" target="_blank" class="glass-btn p-3.5 sm:p-4 rounded-2xl flex items-center justify-center gap-3 text-emerald-400">
-                        <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-                        <span class="orbitron text-xs font-bold tracking-wider">WHATSAPP</span>
-                    </a>
-
-                    <!-- Telegram -->
-                    <a href="https://t.me/deepaakai" target="_blank" class="glass-btn p-3.5 sm:p-4 rounded-2xl flex items-center justify-center gap-3 text-cyan-400">
-                        <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.604.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.831.966z"/></svg>
-                        <span class="orbitron text-xs font-bold tracking-wider">TELEGRAM</span>
-                    </a>
-
-                    <!-- Instagram -->
-                    <a href="https://www.instagram.com/deepaak.ai" target="_blank" class="glass-btn p-3.5 sm:p-4 rounded-2xl flex items-center justify-center gap-3 text-pink-400">
-                        <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        <span class="orbitron text-xs font-bold tracking-wider">INSTAGRAM</span>
-                    </a>
-
-                    <!-- X (Twitter) -->
-                    <a href="https://x.com/deepaakai" target="_blank" class="glass-btn p-3.5 sm:p-4 rounded-2xl flex items-center justify-center gap-3 text-zinc-200">
-                        <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        <span class="orbitron text-xs font-bold tracking-wider">X.COM</span>
-                    </a>
-
-                    <!-- Gmail -->
-                    <a href="mailto:delhipdeepak@gmail.com" class="glass-btn p-3.5 sm:p-4 rounded-2xl flex items-center justify-center gap-3 text-red-400 hover:text-red-300 hover:border-red-500/50 hover:shadow-[0_0_25px_rgba(239,68,68,0.3)] col-span-2">
-                        <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        <span class="orbitron text-xs font-bold tracking-wider">GMAIL</span>
-                    </a>
+                <!-- Minimal Social Links -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                    <a href="https://wa.me/message/6VJKPERNMSEIF1?src=qr" target="_blank" class="btn-minimal px-4 py-2 rounded-lg text-xs font-medium text-slate-200">WhatsApp</a>
+                    <a href="https://t.me/deepaakai" target="_blank" class="btn-minimal px-4 py-2 rounded-lg text-xs font-medium text-slate-200">Telegram</a>
+                    <a href="https://www.instagram.com/deepaak.ai" target="_blank" class="btn-minimal px-4 py-2 rounded-lg text-xs font-medium text-slate-200">Instagram</a>
+                    <a href="https://x.com/deepaakai" target="_blank" class="btn-minimal px-4 py-2 rounded-lg text-xs font-medium text-slate-200">X / Twitter</a>
+                    <a href="mailto:delhipdeepak@gmail.com" class="btn-minimal px-4 py-2 rounded-lg text-xs font-medium text-[#00D1FF]">Email</a>
                 </div>
             </div>
-        </div>
 
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- LIVE PRODUCT DEPLOYMENT — DOCEASY.ORG                  -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <div class="mt-20 lg:mt-28">
-            <div class="flex items-center gap-3 mb-8">
-                <span class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></span>
-                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Live Deployments</h3>
-                <span class="pill-badge ml-auto text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">● ONLINE</span>
+            <!-- Minimal Profile Photo -->
+            <div class="md:col-span-4 flex justify-start md:justify-end">
+                <div class="w-48 h-56 sm:w-56 sm:h-64 rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
+                    <img src="profile.png" alt="Deepaak Kumar" class="w-full h-full object-cover object-top">
+                </div>
+            </div>
+        </section>
+
+        <!-- NAHUSHA LABS SECTION -->
+        <section id="labs" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/5 pb-4">
+                <div>
+                    <h2 class="text-xl font-semibold text-white tracking-tight">NAHUSHA Labs</h2>
+                    <p class="text-xs text-slate-400 mt-1">Pillar 01 — Web Utilities, Software &amp; Active Prototypes</p>
+                </div>
+                <span class="mono text-[10px] text-slate-500 uppercase tracking-widest">A NAHUSHA GROUP Venture</span>
             </div>
 
-            <a href="https://doceasy.org/" target="_blank" rel="noopener" class="project-glow block p-8 sm:p-10 lg:p-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    
-                    <!-- Project Info -->
-                    <div class="lg:col-span-8">
-                        <div class="flex flex-wrap items-center gap-3 mb-4">
-                            <span class="pill-badge text-cyan-400 border border-cyan-500/40 bg-cyan-500/10">
-                                ⚡ 90+ TOOLS
-                            </span>
-                            <span class="pill-badge text-purple-400 border border-purple-500/40 bg-purple-500/10">
-                                🔒 100% PRIVATE
-                            </span>
-                            <span class="pill-badge text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">
-                                🚀 NO SIGNUP
-                            </span>
+            <!-- Flagship: DocEasy.org -->
+            <a href="https://doceasy.org/" target="_blank" rel="noopener" class="card block rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-semibold mono text-[#00D1FF]">● LIVE</span>
+                            <span class="text-slate-600">•</span>
+                            <span class="text-xs text-slate-400">Flagship Utility Suite</span>
                         </div>
-
-                        <h4 class="orbitron text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-3 leading-tight">
-                            <span class="text-cyan-400">DocEasy</span>.org
-                        </h4>
-
-                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-5 max-w-2xl">
-                            A free, browser-based suite of <span class="text-cyan-400 font-semibold">90+ production tools</span> for PDFs, images, resumes, finance, media, and printing. Engineered with <span class="text-emerald-400 font-semibold">zero-server architecture</span> — every file is processed locally using WebAssembly, Canvas API, and PDF-lib.
+                        <h3 class="text-2xl font-bold text-white">DocEasy.org</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            A free, browser-based suite of 90+ tools for PDFs, images, resumes, finance, and printing. Built with zero-server architecture—every file is processed locally in your browser with no signups.
                         </p>
-
-                        <!-- Feature Pills -->
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">PDF MERGE</span>
-                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">ATS RESUME BUILDER</span>
-                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">EMI + GST</span>
-                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">AI BG REMOVER</span>
-                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">ID CARD TOOLS</span>
-                            <span class="text-[10px] mono px-2.5 py-1 rounded-md bg-zinc-900/80 text-zinc-300 border border-white/10">SCREEN RECORDER</span>
-                        </div>
-
-                        <!-- CTA Button -->
-                        <div class="inline-flex items-center gap-3 glass-btn px-5 py-3 rounded-xl text-cyan-400 text-xs orbitron font-bold tracking-widest">
-                            EXPLORE DOCEASY.ORG
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
-                            </svg>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-[11px] mono px-2.5 py-1 rounded bg-white/[0.04] text-slate-300">PDF Tools</span>
+                            <span class="text-[11px] mono px-2.5 py-1 rounded bg-white/[0.04] text-slate-300">ATS Resume</span>
+                            <span class="text-[11px] mono px-2.5 py-1 rounded bg-white/[0.04] text-slate-300">AI BG Remover</span>
+                            <span class="text-[11px] mono px-2.5 py-1 rounded bg-white/[0.04] text-slate-300">ID Card Crop</span>
+                            <span class="text-[11px] mono px-2.5 py-1 rounded bg-white/[0.04] text-slate-300">100% Private</span>
                         </div>
                     </div>
-
-                    <!-- Stats Panel -->
-                    <div class="lg:col-span-4">
-                        <div class="glass rounded-2xl p-6 space-y-4">
-                            <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Tools Live</span>
-                                <span class="orbitron text-2xl font-black text-cyan-400">90+</span>
-                            </div>
-                            <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Server Uploads</span>
-                                <span class="orbitron text-2xl font-black text-emerald-400">0</span>
-                            </div>
-                            <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Signup Required</span>
-                                <span class="orbitron text-2xl font-black text-purple-400">No</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="mono text-[11px] text-zinc-400 uppercase tracking-wider">Cost</span>
-                                <span class="orbitron text-2xl font-black text-yellow-400">FREE</span>
-                            </div>
+                    <div class="flex sm:flex-col gap-6 sm:gap-3 sm:text-right shrink-0 pt-2 md:pt-0">
+                        <div>
+                            <div class="text-2xl font-bold text-white">90+</div>
+                            <div class="text-[11px] text-slate-400">Tools Live</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-[#00D1FF]">0</div>
+                            <div class="text-[11px] text-slate-400">Server Uploads</div>
                         </div>
                     </div>
-
                 </div>
             </a>
-        </div>
 
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <!-- PUBLISHED BOOKS & PUBLICATIONS (AMAZON KDP)            -->
-        <!-- ═══════════════════════════════════════════════════════ -->
-        <div class="mt-20 lg:mt-28">
-            <div class="flex items-center gap-3 mb-8">
-                <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
-                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Published Works // KDP</h3>
-                <span class="pill-badge ml-auto text-amber-400 border border-amber-500/40 bg-amber-500/10">KINDLE &amp; PRINT</span>
+            <!-- Other Labs Projects -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- RiskNook -->
+                <div class="card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] mono text-slate-400">FINTECH</span>
+                            <span class="text-[10px] mono text-slate-500">LABS BUILD</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">RiskNook</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Trading discipline terminal engineered to manage risk rules, execution checklists, and position sizing.
+                        </p>
+                    </div>
+                    <div class="text-[10px] mono text-slate-500 uppercase tracking-wider">By NAHUSHA Labs</div>
+                </div>
+
+                <!-- Razor Type -->
+                <div class="card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] mono text-slate-400">WEB APP / 3D</span>
+                            <span class="text-[10px] mono text-slate-500">LABS BUILD</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Razor Type</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Zero-backend multilingual typing trainer and 3D competitive racing app built with Three.js and Web Audio API.
+                        </p>
+                    </div>
+                    <div class="text-[10px] mono text-slate-500 uppercase tracking-wider">By NAHUSHA Labs</div>
+                </div>
+
+                <!-- TRUKFIX.com -->
+                <div class="card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] mono text-slate-400">PLATFORM</span>
+                            <span class="text-[10px] mono text-[#00D1FF]">IN PIPELINE</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">TRUKFIX.com</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Upcoming digital product under the NAHUSHA Labs ecosystem, scheduled to connect under the main group domain.
+                        </p>
+                    </div>
+                    <div class="text-[10px] mono text-slate-500 uppercase tracking-wider">By NAHUSHA Labs</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLISHED BOOKS -->
+        <section id="books" class="space-y-8">
+            <div class="border-b border-white/5 pb-4">
+                <h2 class="text-xl font-semibold text-white tracking-tight">Published Works</h2>
+                <p class="text-xs text-slate-400 mt-1">Kindle &amp; Print Editions on Amazon KDP</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <!-- Book 1: Nature's Balance and Shiva (English) -->
-                <div class="book-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="pill-badge text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">● LIVE ON AMAZON</span>
-                            <span class="mono text-[10px] text-zinc-400">ENGLISH</span>
-                        </div>
-                        <h4 class="orbitron text-lg font-bold text-white mb-2 leading-snug">
-                            Nature's Balance and Shiva
-                        </h4>
-                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                            An exploration of natural physical laws, ecological equilibrium, and the timeless philosophy of Shiva through direct observation rather than dogma.
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
+                        <span class="text-[10px] mono text-emerald-400">LIVE • ENGLISH</span>
+                        <h3 class="text-base font-semibold text-white">Nature's Balance and Shiva</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            An exploration of natural physical laws, ecological equilibrium, and the philosophy of Shiva through direct observation.
                         </p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-amber-300 border border-amber-500/20">KINDLE EBOOK</span>
-                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-cyan-300 border border-cyan-500/20">PAPERBACK</span>
-                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-emerald-300 border border-emerald-500/20">KDP SELECT</span>
-                        </div>
                     </div>
-                    <a href="https://www.amazon.com/dp/B0HVBYR57C" target="_blank" rel="noopener" class="w-full glass-btn py-3 px-4 rounded-xl text-center text-amber-400 hover:text-amber-300 border-amber-500/30 hover:border-amber-400 text-xs orbitron font-bold tracking-wider inline-flex items-center justify-center gap-2">
-                        READ ON AMAZON
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <a href="https://www.amazon.com/dp/B0HVBYR57C" target="_blank" rel="noopener" class="text-xs font-medium text-[#00D1FF] hover:underline">
+                        Read on Amazon →
                     </a>
                 </div>
 
-                <!-- Book 2: प्रकृति का संतुलन और शिव (Hindi) -->
-                <div class="book-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="pill-badge text-emerald-400 border border-emerald-500/40 bg-emerald-500/10">● LIVE ON KINDLE</span>
-                            <span class="mono text-[10px] text-zinc-400">हिन्दी संस्करण</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2 leading-snug">
-                            प्रकृति का संतुलन और शिव
-                        </h4>
-                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                            बिना किसी ग्रंथ की रटी-रटाई बातों के, प्रकृति की खुली किताब और शिव के वास्तविक तात्विक संतुलन को समझने की एक सरल और तर्कसंगत यात्रा।
+                <div class="card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
+                        <span class="text-[10px] mono text-emerald-400">LIVE • हिन्दी</span>
+                        <h3 class="text-base font-semibold text-white">प्रकृति का संतुलन और शिव</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            प्रकृति की खुली किताब और शिव के वास्तविक तात्विक संतुलन को समझने की एक सरल और तर्कसंगत यात्रा।
                         </p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-amber-300 border border-amber-500/20">KINDLE EBOOK</span>
-                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-emerald-300 border border-emerald-500/20">KDP SELECT</span>
-                        </div>
                     </div>
-                    <a href="https://www.amazon.in/dp/B0HVBQ7RGN" target="_blank" rel="noopener" class="w-full glass-btn py-3 px-4 rounded-xl text-center text-amber-400 hover:text-amber-300 border-amber-500/30 hover:border-amber-400 text-xs orbitron font-bold tracking-wider inline-flex items-center justify-center gap-2">
-                        VIEW ON AMAZON.IN
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <a href="https://www.amazon.in/dp/B0HVBQ7RGN" target="_blank" rel="noopener" class="text-xs font-medium text-[#00D1FF] hover:underline">
+                        View on Amazon.in →
                     </a>
                 </div>
 
-                <!-- Book 3: Human and AI / मनुष्य और कृत्रिम बुद्धि -->
-                <div class="book-card p-6 sm:p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="pill-badge text-cyan-400 border border-cyan-500/40 bg-cyan-500/10">● IN REVIEW / NEXT</span>
-                            <span class="mono text-[10px] text-zinc-400">EN + HI</span>
-                        </div>
-                        <h4 class="orbitron text-lg font-bold text-white mb-2 leading-snug">
-                            Human and AI
-                        </h4>
-                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                            <em>Are We Surrendering Our Sovereignty to Machines?</em> A 17-chapter inquiry into Agentic AI, digital sovereignty, deepfakes, ecology, and human restraint (मनुष्य और कृत्रिम बुद्धि).
+                <div class="card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
+                        <span class="text-[10px] mono text-slate-400">IN REVIEW • EN + HI</span>
+                        <h3 class="text-base font-semibold text-white">Human and AI</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            A 17-chapter inquiry into Agentic AI, digital sovereignty, deepfakes, ecology, and human restraint (मनुष्य और कृत्रिम बुद्धि).
                         </p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-purple-300 border border-purple-500/20">BILINGUAL EDITION</span>
-                            <span class="text-[10px] mono px-2 py-0.5 rounded bg-zinc-900 text-cyan-300 border border-cyan-500/20">6×9 KDP</span>
-                        </div>
                     </div>
-                    <a href="https://www.amazon.com/author/deepaakkumar" target="_blank" rel="noopener" class="w-full glass-btn py-3 px-4 rounded-xl text-center text-cyan-400 hover:text-cyan-300 border-cyan-500/30 hover:border-cyan-400 text-xs orbitron font-bold tracking-wider inline-flex items-center justify-center gap-2">
-                        AUTHOR CENTRAL PAGE
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <a href="https://www.amazon.com/author/deepaakkumar" target="_blank" rel="noopener" class="text-xs font-medium text-[#00D1FF] hover:underline">
+                        Author Central →
                     </a>
                 </div>
-
             </div>
-        </div>
+        </section>
 
-        <!-- SERVICES SECTION -->
-        <div class="mt-20 lg:mt-28">
-            <div class="flex items-center gap-3 mb-8">
-                <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
-                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Operational Capabilities</h3>
+        <!-- CAPABILITIES -->
+        <section id="capabilities" class="space-y-8">
+            <div class="border-b border-white/5 pb-4">
+                <h2 class="text-xl font-semibold text-white tracking-tight">Capabilities</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Hardware & Remote Systems -->
-                <div class="glass p-7 sm:p-8 rounded-3xl border-t-2 border-cyan-400/40 hover:border-cyan-400 transition-all">
-                    <div class="text-cyan-400 mb-4">
-                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Hardware &amp; Systems</h4>
-                    <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                        PC Repair, Windows / OS Installs, Enterprise Diagnostics, Remote PC Support, FRP &amp; Device Software Troubleshooting.
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div class="space-y-2">
+                    <h3 class="font-semibold text-white">Software &amp; Systems</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        OS installations, remote PC support, diagnostics, FRP &amp; device software troubleshooting (Samsung flashing &amp; firmware).
                     </p>
-                    <span class="text-[11px] mono text-cyan-400 font-bold uppercase tracking-wider">● Remote &amp; On-Prem Support</span>
                 </div>
-
-                <!-- Digital Operations & Verification -->
-                <div class="glass p-7 sm:p-8 rounded-3xl border-t-2 border-purple-400/40 hover:border-purple-400 transition-all">
-                    <div class="text-purple-400 mb-4">
-                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                    </div>
-                    <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Digital Operations</h4>
-                    <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                        KDP Publishing &amp; Formatting, Canva Visual Assets, High-Scale Portals, Online Forms &amp; Swift Verification Workflows.
+                <div class="space-y-2">
+                    <h3 class="font-semibold text-white">Digital Operations</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        KDP formatting &amp; publishing, Razorpay gateway setup, visual assets, and high-scale portal workflows.
                     </p>
-                    <span class="text-[11px] mono text-purple-400 font-bold uppercase tracking-wider">● 100% Compliance Adherence</span>
                 </div>
-
-                <!-- Catalog & Data Engineering -->
-                <div class="glass p-7 sm:p-8 rounded-3xl border-t-2 border-emerald-400/40 hover:border-emerald-400 transition-all">
-                    <div class="text-emerald-400 mb-4">
-                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7zm0 5h16M9 4v16"></path></svg>
-                    </div>
-                    <h4 class="orbitron text-white text-base sm:text-lg font-bold mb-3">Data &amp; E-Commerce</h4>
-                    <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-4">
-                        Catalog Management, Bulk Data Cleansing, Marketplace Listing Optimization, Inventory Audits &amp; Information Processing.
+                <div class="space-y-2">
+                    <h3 class="font-semibold text-white">Data &amp; E-Commerce</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Catalog management, bulk data cleansing, marketplace listing optimization, and inventory audits.
                     </p>
-                    <span class="text-[11px] mono text-emerald-400 font-bold uppercase tracking-wider">● 99.9% Precision Target</span>
                 </div>
             </div>
+        </section>
+
+        <!-- SUPPORT & SETTLEMENT -->
+        <section id="settlement" class="border-t border-white/5 pt-16">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+                <div class="md:col-span-6 space-y-4">
+                    <h2 class="text-xl font-semibold text-white tracking-tight">Support &amp; Settlement</h2>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+                        Release payments strictly after work delivery, testing, and full verification. Both domestic (UPI / INR) and international (PayPal / USD) settlements are supported.
+                    </p>
+
+                    <div class="space-y-3 pt-2 max-w-sm">
+                        <div class="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                            <span class="mono text-xs text-slate-200">deepaakai@dbs</span>
+                            <button onclick="copyUPI(this)" class="text-[11px] font-medium text-[#00D1FF] hover:text-white transition-colors">
+                                Copy ID
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <button onclick="smartPayLaunch()" class="btn-minimal flex-1 py-2.5 px-4 rounded-xl text-xs font-medium text-white">
+                                Open UPI App
+                            </button>
+                            <a href="https://paypal.me/DPaswan198" target="_blank" class="btn-minimal flex-1 py-2.5 px-4 rounded-xl text-xs font-medium text-center text-[#00D1FF]">
+                                PayPal (USD)
+                            </a>
+                        </div>
+
+                        <a href="https://forms.gle/naPVHHoPwB7pseASA" target="_blank" class="block text-center text-[11px] text-slate-400 hover:text-white pt-1">
+                            Verify Payment Form →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-6 flex md:justify-end">
+                    <div class="bg-white p-3 rounded-2xl w-40 h-40 sm:w-44 sm:h-44">
+                        <img src="qr.png" alt="UPI QR" class="w-full h-full object-contain">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-10 mt-12">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 mono">
+            <span>NAHUSHA Labs • A NAHUSHA GROUP Venture</span>
+            <span>© Deepaak Kumar</span>
         </div>
+    </footer>
 
-        <!-- PAYMENT & CLEARANCE TERMINAL -->
-        <div class="mt-20 lg:mt-28 glass p-8 sm:p-12 lg:p-16 rounded-[2.5rem] text-center max-w-xl mx-auto border-white/10 relative overflow-hidden">
-            <div class="absolute -top-24 -left-24 w-52 h-52 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -right-24 w-52 h-52 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <h3 class="orbitron text-cyan-400 text-xl sm:text-2xl font-bold mb-2 uppercase tracking-widest">Support Operations</h3>
-            <p class="text-zinc-400 text-xs sm:text-sm mb-8">Instant Settlement &amp; Clearance Terminal</p>
-
-            <!-- UPI QR Box -->
-            <div class="bg-white p-3.5 rounded-2xl inline-block mb-3 shadow-2xl">
-                <img src="qr.png" alt="UPI QR" class="w-48 h-48 sm:w-56 sm:h-56 object-contain">
-            </div>
-            
-            <p class="text-zinc-400 text-[11px] mono mb-5">Scan QR directly via Paytm / PhonePe / GPay</p>
-
-            <!-- Compact UPI ID Box -->
-            <div class="flex items-center justify-center gap-2 mb-5">
-                <span id="upi-val" class="text-zinc-200 text-xs sm:text-sm mono font-bold tracking-wider bg-zinc-900/90 py-2 px-3.5 rounded-xl border border-white/10">
-                    deepaakai@dbs
-                </span>
-                <button onclick="copyUPI(this)" class="glass px-3.5 py-2 rounded-xl text-[11px] font-bold orbitron text-emerald-400 border-emerald-500/40 hover:border-emerald-400 active:scale-95 transition-all">
-                    COPY ID
-                </button>
-            </div>
-
-            <!-- SMART UPI APP LAUNCHER -->
-            <div class="mb-5">
-                <button onclick="smartPayLaunch()" class="w-full glass-btn py-3.5 px-5 rounded-2xl flex items-center justify-center gap-3 text-emerald-400 hover:text-emerald-300 border-emerald-500/30 hover:border-emerald-400 transition-all cursor-pointer">
-                    <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none">
-                        <path d="M14.5 3L8 15h5l-2.5 6 9.5-12h-5.5l2.5-6z" fill="#00baf2"/>
-                        <path d="M5.5 13L9.5 5.5H5L2 13h3.5z" fill="#00f7ff"/>
-                    </svg>
-                    <span id="launch-btn-text" class="orbitron text-xs font-bold tracking-wider">OPEN UPI APP (PAYTM / GPAY / PHONEPE)</span>
-                </button>
-                <p id="copy-status-msg" class="text-[11px] mono text-emerald-400 mt-2 hidden">✓ UPI ID copied! If bank shows link limit, paste ID directly in app.</p>
-            </div>
-
-            <!-- PAYPAL BUTTON -->
-            <div class="mb-4">
-                <a href="https://paypal.me/DPaswan198" target="_blank" class="w-full glass-btn py-4 px-6 rounded-2xl flex items-center justify-center gap-4 text-blue-400 hover:text-blue-300 border-blue-500/40 hover:border-blue-400 hover:shadow-[0_0_30px_rgba(59,130,246,0.35)] transition-all">
-                    <svg class="w-7 h-7 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.004.47 5.374.152 5.81.152h6.848c3.481 0 5.897 1.55 5.897 4.606 0 2.29-1.397 4.298-3.568 5.12 2.68.796 3.666 3.093 3.197 5.753-.548 3.111-2.996 4.956-6.626 4.956H8.223a.64.64 0 0 1-.633-.538l-.514-2.712zm1.264-6.685h2.844c2.19 0 3.79-.982 4.144-2.992.357-2.028-.908-3.003-3.1-3.003H8.973l-.633 6z"/></svg>
-                    <div class="text-left">
-                        <div class="orbitron text-xs font-black tracking-widest text-white">PAYPAL INTERNATIONAL (USD)</div>
-                        <div class="text-[10px] mono text-blue-300/80">Click here to settle securely in Dollars</div>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Verify Payment Form -->
-            <div class="pt-2">
-                <a href="https://forms.gle/naPVHHoPwB7pseASA" target="_blank" class="w-full glass py-3.5 px-6 rounded-2xl text-xs font-bold orbitron text-cyan-400 border-cyan-500/40 hover:border-cyan-400 active:scale-95 transition-all inline-flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
-                    VERIFY PAYMENT FORM
-                </a>
-            </div>
-        </div>
-
-        <!-- PROTOCOL & SETTLEMENT -->
-        <div class="mt-20 lg:mt-28 max-w-4xl mx-auto">
-            <div class="flex items-center gap-3 mb-8">
-                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                <h3 class="orbitron text-xl sm:text-2xl text-white font-bold tracking-wider uppercase">Operational Protocol &amp; Settlement</h3>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-                
-                <div class="glass p-5 rounded-2xl border-l-2 border-emerald-400/80 hover:border-emerald-400 transition-all">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="mono text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Protocol // 01</span>
-                        <span class="text-[10px] mono text-zinc-500 uppercase">Verification</span>
-                    </div>
-                    <h5 class="orbitron text-xs font-bold text-white mb-1 uppercase tracking-wide">100% Satisfaction First</h5>
-                    <p class="text-zinc-300 text-xs leading-relaxed mb-1">Release payments strictly after work delivery, testing, and full verification.</p>
-                    <p class="text-zinc-500 text-[11px] leading-relaxed">काम पूरा होने और उसकी पूर्ण संतुष्टि के बाद ही भुगतान करें।</p>
-                </div>
-
-                <div class="glass p-5 rounded-2xl border-l-2 border-cyan-400/80 hover:border-cyan-400 transition-all">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="mono text-[11px] font-bold text-cyan-400 uppercase tracking-wider">Protocol // 02</span>
-                        <span class="text-[10px] mono text-zinc-500 uppercase">Currencies</span>
-                    </div>
-                    <h5 class="orbitron text-xs font-bold text-white mb-1 uppercase tracking-wide">Multi-Currency Routing</h5>
-                    <p class="text-zinc-300 text-xs leading-relaxed mb-1">Domestic settlements via UPI (INR) &amp; global settlements via PayPal (USD).</p>
-                    <p class="text-zinc-500 text-[11px] leading-relaxed">भारतीय रुपये (UPI) और डॉलर (PayPal) दोनों में भुगतान मान्य है।</p>
-                </div>
-
-                <div class="glass p-5 rounded-2xl border-l-2 border-purple-400/80 hover:border-purple-400 transition-all">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="mono text-[11px] font-bold text-purple-400 uppercase tracking-wider">Protocol // 03</span>
-                        <span class="text-[10px] mono text-zinc-500 uppercase">Banking</span>
-                    </div>
-                    <h5 class="orbitron text-xs font-bold text-white mb-1 uppercase tracking-wide">Direct Bank Transfer</h5>
-                    <p class="text-zinc-300 text-xs leading-relaxed mb-1">For IMPS/NEFT routing, connect directly via WhatsApp to request official bank details.</p>
-                    <p class="text-zinc-500 text-[11px] leading-relaxed">सीधे बैंक खाते में ट्रांसफर हेतु विवरण के लिए WhatsApp पर संपर्क करें।</p>
-                </div>
-
-                <div class="glass p-5 rounded-2xl border-l-2 border-yellow-400/80 hover:border-yellow-400 transition-all">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="mono text-[11px] font-bold text-yellow-400 uppercase tracking-wider">Protocol // 04</span>
-                        <span class="text-[10px] mono text-zinc-500 uppercase">Clearance</span>
-                    </div>
-                    <h5 class="orbitron text-xs font-bold text-white mb-1 uppercase tracking-wide">Receipt Verification</h5>
-                    <p class="text-zinc-300 text-xs leading-relaxed mb-1">Submit transaction receipts through the 'Verify Payment Form' for instant ledger clearance.</p>
-                    <p class="text-zinc-500 text-[11px] leading-relaxed">भुगतान के तुरंत बाद पुष्टि रसीद फॉर्म में अवश्य जमा करें।</p>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- FOOTER -->
-        <footer class="text-center py-16 text-zinc-600 orbitron text-[10px] tracking-[0.4em] uppercase">
-            © DEEPAAK KUMAR // POLYMATH OPS V4.1.0
-        </footer>
-    </div>
-</main>
-
-<script>
-/** SYNTHETIC AUDIO ENGINE FOR LOADER **/
-let audioCtx = null;
-
-function initAudio() {
-    if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-    }
-}
-
-function playTechBeep(freq) {
-    if (!audioCtx || audioCtx.state !== 'running') return;
-    try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
-    } catch(e){}
-}
-
-function playAccessGranted() {
-    if (!audioCtx || audioCtx.state !== 'running') return;
-    try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.45);
-    } catch(e){}
-}
-
-/** BACKGROUND 3D STARS **/
-const bgScene = new THREE.Scene();
-const bgCam = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
-bgCam.position.z = 30;
-const bgRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
-bgRenderer.setSize(window.innerWidth, window.innerHeight);
-
-const stars = new THREE.Points(
-    new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(2000 * 3).map(() => (Math.random() - 0.5) * 100), 3)),
-    new THREE.PointsMaterial({ size: 0.05, color: 0x00f7ff })
-);
-bgScene.add(stars);
-
-function animate() {
-    requestAnimationFrame(animate);
-    stars.rotation.y += 0.0006;
-    bgRenderer.render(bgScene, bgCam);
-}
-animate();
-
-/** HIGH-TECH LOADER PIPELINE **/
-let isStarted = false;
-
-function startLoadingPipeline() {
-    if (isStarted) return;
-    isStarted = true;
-
-    initAudio();
-
-    document.getElementById('tap-prompt').classList.add('hidden');
-    document.getElementById('load-box').classList.remove('hidden');
-
-    const progressBar = document.getElementById('progress-bar');
-    const loadPct = document.getElementById('load-pct');
-    const loaderStatus = document.getElementById('loader-status');
-    
-    let progress = 0;
-    const stages = [
-        { at: 20, text: "MOUNTING CORE MODULES..." },
-        { at: 50, text: "VERIFYING SECURITY TOKENS..." },
-        { at: 75, text: "CALIBRATING INTERFACE..." },
-        { at: 95, text: "FINALIZING ACTIVE STATE..." }
-    ];
-
-    const interval = setInterval(() => {
-        progress += Math.floor(Math.random() * 6) + 3;
-        if (progress > 100) progress = 100;
-
-        progressBar.style.width = progress + "%";
-        loadPct.textContent = progress + "%";
-
-        if (progress % 12 === 0 || progress > 90) {
-            playTechBeep(550 + progress * 4);
-        }
-
-        const currentStage = stages.filter(s => progress >= s.at).pop();
-        if (currentStage) {
-            loaderStatus.textContent = currentStage.text;
-        }
-
-        if (progress === 100) {
-            clearInterval(interval);
-            playAccessGranted();
-            setTimeout(() => {
-                gsap.to("#loader-overlay", {
-                    opacity: 0,
-                    duration: 0.7,
-                    ease: "power2.inOut",
-                    onComplete: () => {
-                        document.getElementById('loader-overlay').remove();
-                        document.getElementById('main-content').classList.remove('invisible');
-                        gsap.to("#main-content", { opacity: 1, duration: 0.8 });
-                        finalizeActiveState();
-                    }
-                });
-            }, 350);
-        }
-    }, 50);
-}
-
-/** FINAL UI ACTIVATION **/
-function finalizeActiveState() {
-    document.body.style.overflow = "auto";
-    document.body.style.height = "auto";
-
-    const roles = [
-        "Founder @ DocEasy.org",
-        "Published Author @ Amazon KDP",
-        "Remote Technical Specialist",
-        "Data & Catalog Operations",
-        "FRP & Device Software Expert",
-        "Remote PC Support Engineer",
-        "Hardware & Network Architect"
-    ];
-    
-    let rIdx = 0;
-    const el = document.getElementById('dynamic-role');
-
-    if (el) {
-        el.textContent = roles[0];
-        setInterval(() => {
-            gsap.to(el, { opacity: 0, y: 10, duration: 0.5, onComplete: () => {
+    <script>
+        // Subtle Role Rotation
+        const roles = [
+            "Builder @ NAHUSHA Labs",
+            "Founder @ DocEasy.org",
+            "Published Author @ Amazon KDP",
+            "Remote Technical Specialist",
+            "Payment & Digital Ops Specialist"
+        ];
+        let rIdx = 0;
+        const roleEl = document.getElementById('dynamic-role');
+        if (roleEl) {
+            setInterval(() => {
                 rIdx = (rIdx + 1) % roles.length;
-                el.textContent = roles[rIdx];
-                gsap.to(el, { opacity: 1, y: 0, duration: 0.5 });
-            }});
-        }, 2800);
-    }
+                roleEl.style.opacity = '0';
+                setTimeout(() => {
+                    roleEl.textContent = roles[rIdx];
+                    roleEl.style.opacity = '1';
+                }, 200);
+            }, 3000);
+            roleEl.style.transition = 'opacity 0.2s ease';
+        }
 
-    window.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 12;
-        const y = (e.clientY / window.innerHeight - 0.5) * 12;
-        gsap.to(".hero-card", { rotationY: x, rotationX: -y, duration: 1.2 });
-    });
-}
+        function copyUPI(btn) {
+            navigator.clipboard.writeText("deepaakai@dbs").then(() => {
+                const old = btn.textContent;
+                btn.textContent = "Copied!";
+                setTimeout(() => btn.textContent = old, 2000);
+            });
+        }
 
-function copyUPI(btn) {
-    navigator.clipboard.writeText("deepaakai@dbs").then(() => {
-        const old = btn.textContent; 
-        btn.textContent = "COPIED!"; 
-        btn.style.color = "var(--emerald)";
-        setTimeout(() => { 
-            btn.textContent = old; 
-            btn.style.color = ""; 
-        }, 2000);
-    });
-}
-
-function smartPayLaunch() {
-    navigator.clipboard.writeText("deepaakai@dbs").then(() => {
-        const statusMsg = document.getElementById('copy-status-msg');
-        if (statusMsg) statusMsg.classList.remove('hidden');
-
-        setTimeout(() => {
-            window.location.href = "upi://pay?pa=deepaakai@dbs&pn=Deepaak%20Kumar&cu=INR";
-        }, 350);
-    }).catch(() => {
-        window.location.href = "upi://pay?pa=deepaakai@dbs&pn=Deepaak%20Kumar&cu=INR";
-    });
-}
-
-window.addEventListener('resize', () => {
-    const w = window.innerWidth, h = window.innerHeight;
-    bgCam.aspect = w/h; 
-    bgCam.updateProjectionMatrix(); 
-    bgRenderer.setSize(w, h);
-});
-</script>
+        function smartPayLaunch() {
+            navigator.clipboard.writeText("deepaakai@dbs").finally(() => {
+                window.location.href = "upi://pay?pa=deepaakai@dbs&pn=Deepaak%20Kumar&cu=INR";
+            });
+        }
+    </script>
 </body>
 </html>
